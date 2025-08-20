@@ -34,9 +34,9 @@ const generateRealisticBounds = (type, imageWidth = 800, imageHeight = 600) => {
       };
       break;
       
-    case 'Aadhaar Number':
+    case 'ID Number':
       bounds = {
-        x: imageWidth * 0.44, // Bottom Aadhaar number
+        x: imageWidth * 0.44, // Bottom ID number area
         y: imageHeight * 0.85,
         width: imageWidth * 0.5,
         height: imageHeight * 0.058

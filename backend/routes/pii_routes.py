@@ -25,16 +25,16 @@ async def detect_pii(file: UploadFile = File(...)):
     Upload an image and detect PII within it.
     Returns detection results and URL for masked image.
     """
+    # Validate file type
+    if not file.content_type or not file.content_type.startswith('image/'):
+        raise HTTPException(status_code=400, detail="File must be an image")
+    
+    # Validate file size (max 10MB)
+    contents = await file.read()
+    if len(contents) > 10 * 1024 * 1024:
+        raise HTTPException(status_code=400, detail="File size too large. Max 10MB allowed.")
+    
     try:
-        # Validate file type
-        if not file.content_type or not file.content_type.startswith('image/'):
-            raise HTTPException(status_code=400, detail="File must be an image")
-        
-        # Validate file size (max 10MB)
-        contents = await file.read()
-        if len(contents) > 10 * 1024 * 1024:
-            raise HTTPException(status_code=400, detail="File size too large. Max 10MB allowed.")
-        
         logger.info(f"Processing image: {file.filename}, size: {len(contents)} bytes")
         
         # Process image for PII detection

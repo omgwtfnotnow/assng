@@ -11,6 +11,7 @@ const ImageUpload = ({ onImageUpload, onRemoveImage, isProcessing, hasImage }) =
 
   const handleFiles = useCallback((files) => {
     const file = files[0];
+    console.log('handleFiles called with:', file);
     if (!file) return;
 
     // Validate file type
@@ -33,6 +34,8 @@ const ImageUpload = ({ onImageUpload, onRemoveImage, isProcessing, hasImage }) =
       return;
     }
 
+    console.log('File validation passed, processing upload...');
+    
     // Simulate upload progress
     setUploadProgress(0);
     const interval = setInterval(() => {
@@ -47,6 +50,7 @@ const ImageUpload = ({ onImageUpload, onRemoveImage, isProcessing, hasImage }) =
 
     // Create image URL
     const imageUrl = URL.createObjectURL(file);
+    console.log('Calling onImageUpload with:', { fileName: file.name, imageUrl });
     
     setTimeout(() => {
       onImageUpload(file, imageUrl);

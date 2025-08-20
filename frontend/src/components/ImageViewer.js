@@ -60,8 +60,6 @@ const ImageViewer = ({
     
     // Draw masks if showing masked version and detection results exist
     if (showMasked && detectionResults && detectionResults.detectedPII) {
-      ctx.fillStyle = 'rgba(0, 0, 0, 0.8)';
-      
       detectionResults.detectedPII.forEach(pii => {
         const scaleX = displayWidth / imageDimensions.width;
         const scaleY = displayHeight / imageDimensions.height;
@@ -71,13 +69,19 @@ const ImageViewer = ({
         const width = pii.bounds.width * scaleX;
         const height = pii.bounds.height * scaleY;
         
-        // Draw black rectangle mask
+        // Draw black rectangle mask with rounded corners
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.9)';
         ctx.fillRect(x, y, width, height);
         
-        // Add a subtle border
-        ctx.strokeStyle = 'rgba(255, 0, 0, 0.5)';
-        ctx.lineWidth = 1;
+        // Add a red border to highlight masked areas
+        ctx.strokeStyle = 'rgba(220, 38, 38, 0.8)';
+        ctx.lineWidth = 2;
         ctx.strokeRect(x, y, width, height);
+        
+        // Add PII type label
+        ctx.font = '12px Arial';
+        ctx.fillStyle = 'rgba(220, 38, 38, 1)';
+        ctx.fillText(pii.type, x, y - 5);
       });
     }
   };

@@ -21,17 +21,51 @@ const PIIDetector = () => {
     setIsProcessing(true);
     setDetectionResults(null);
 
-    // Simulate processing time
-    setTimeout(() => {
-      const mockResults = mockPIIDetection(imageFile.name);
-      setDetectionResults(mockResults);
+    try {
+      // Create FormData for file upload
+      const formData = new FormData();
+      formData.append('file', imageFile);
+
+      // Call actual backend API
+      const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
+      const response = await fetch(`${BACKEND_URL}/api/pii/detect`, {
+        method: 'POST',
+        body: formData,
+      });
+
+      if (!response.ok) {
+        throw new Error(`API call failed: ${response.status}`);
+      }
+
+      const apiResults = await response.json();
+      
+      // Transform API response to match frontend expectations
+      const transformedResults = {
+        success: apiResults.success,
+        detectedPII: apiResults.detected_pii,
+        confidence: Math.round(apiResults.confidence_score * 100), // Convert to percentage
+        processingTime: apiResults.processing_time_ms,
+        maskedImageUrl: apiResults.masked_image_url,
+        detectionId: apiResults.detection_id
+      };
+
+      setDetectionResults(transformedResults);
       setIsProcessing(false);
       
       toast({
         title: "PII Detection Complete",
-        description: `Found ${mockResults.detectedPII.length} potential PII items`,
+        description: `Found ${apiResults.detected_pii.length} potential PII items`,
       });
-    }, 2000);
+    } catch (error) {
+      console.error('PII detection failed:', error);
+      setIsProcessing(false);
+      
+      toast({
+        title: "Detection Failed",
+        description: "Failed to process image. Please try again.",
+        variant: "destructive"
+      });
+    }
   };
 
   const handleRemoveImage = () => {

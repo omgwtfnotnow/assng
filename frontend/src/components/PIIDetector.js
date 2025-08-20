@@ -58,7 +58,6 @@ const PIIDetector = () => {
         description: `Found ${apiResults.detected_pii.length} potential PII items`,
       });
     } catch (error) {
-      console.error('PII detection failed:', error);
       setIsProcessing(false);
       
       toast({

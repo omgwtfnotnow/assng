@@ -137,7 +137,7 @@ const generateMockPII = (fileName) => {
     id: `pii_${index + 1}`,
     type: type,
     confidence: Math.round(Math.random() * 20 + 75), // 75-95% confidence
-    bounds: generateRandomBounds(),
+    bounds: generateRealisticBounds(type, 800, 600), // Use realistic bounds
     text: generateMockText(type)
   }));
   

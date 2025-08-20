@@ -193,39 +193,6 @@ const PIIDetector = () => {
             </CardContent>
           </Card>
 
-          {/* Results Summary - Always show for debugging */}
-          <Card className="mt-6">
-            <CardHeader>
-              <CardTitle className="text-lg">Debug Info</CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <div>
-                <span className="text-sm text-gray-600">Upload Status: </span>
-                <span className="font-medium">
-                  {uploadedImage ? 'Image uploaded' : 'No image'}
-                </span>
-              </div>
-              <div>
-                <span className="text-sm text-gray-600">Processing: </span>
-                <span className="font-medium">
-                  {isProcessing ? 'Yes' : 'No'}
-                </span>
-              </div>
-              <div>
-                <span className="text-sm text-gray-600">Results: </span>
-                <span className="font-medium">
-                  {detectionResults ? 'Available' : 'None'}
-                </span>
-              </div>
-              <button 
-                onClick={testAPI}
-                className="px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600"
-              >
-                Test API
-              </button>
-            </CardContent>
-          </Card>
-
           {/* Results Summary */}
           {detectionResults && (
             <Card className="mt-6">

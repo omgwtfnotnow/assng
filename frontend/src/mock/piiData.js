@@ -12,96 +12,97 @@ const PII_TYPES = [
 ];
 
 const generateRealisticBounds = (type, imageWidth = 800, imageHeight = 600) => {
-  // Generate realistic bounding boxes based on typical ID document layouts
+  // Generate realistic bounding boxes based on typical Aadhaar card layouts
   let bounds;
   
   switch (type) {
     case 'Full Name':
       bounds = {
-        x: imageWidth * 0.25, // Typically in upper-middle area
-        y: imageHeight * 0.35,
-        width: imageWidth * 0.35,
-        height: imageHeight * 0.06
+        x: imageWidth * 0.44, // Name position in Aadhaar cards
+        y: imageHeight * 0.55,
+        width: imageWidth * 0.25,
+        height: imageHeight * 0.04
       };
       break;
       
     case 'Date of Birth':
       bounds = {
-        x: imageWidth * 0.25,
-        y: imageHeight * 0.45,
-        width: imageWidth * 0.25,
-        height: imageHeight * 0.05
+        x: imageWidth * 0.55, // DOB position
+        y: imageHeight * 0.625,
+        width: imageWidth * 0.19,
+        height: imageHeight * 0.033
       };
       break;
       
-    case 'ID Number':
+    case 'Aadhaar Number':
       bounds = {
-        x: imageWidth * 0.05, // Bottom area for ID numbers
-        y: imageHeight * 0.75,
-        width: imageWidth * 0.6,
-        height: imageHeight * 0.08
+        x: imageWidth * 0.44, // Bottom Aadhaar number
+        y: imageHeight * 0.85,
+        width: imageWidth * 0.5,
+        height: imageHeight * 0.058
       };
       break;
       
     case 'Address':
       bounds = {
-        x: imageWidth * 0.25,
-        y: imageHeight * 0.55,
-        width: imageWidth * 0.4,
-        height: imageHeight * 0.12
+        x: imageWidth * 0.44,
+        y: imageHeight * 0.73,
+        width: imageWidth * 0.375,
+        height: imageHeight * 0.1
       };
       break;
       
     case 'Phone Number':
       bounds = {
-        x: imageWidth * 0.25,
-        y: imageHeight * 0.5,
-        width: imageWidth * 0.3,
-        height: imageHeight * 0.04
+        x: imageWidth * 0.44,
+        y: imageHeight * 0.67,
+        width: imageWidth * 0.225,
+        height: imageHeight * 0.03
       };
       break;
       
     case 'Email Address':
       bounds = {
-        x: imageWidth * 0.25,
-        y: imageHeight * 0.52,
-        width: imageWidth * 0.4,
-        height: imageHeight * 0.04
+        x: imageWidth * 0.44,
+        y: imageHeight * 0.7,
+        width: imageWidth * 0.31,
+        height: imageHeight * 0.03
       };
       break;
       
     case 'Photo':
       bounds = {
-        x: imageWidth * 0.08, // Left side for photo
-        y: imageHeight * 0.25,
+        x: imageWidth * 0.275, // Left side photo area
+        y: imageHeight * 0.55,
         width: imageWidth * 0.15,
-        height: imageHeight * 0.25
+        height: imageHeight * 0.27
       };
       break;
       
     case 'Signature':
       bounds = {
-        x: imageWidth * 0.65, // Right side for signature
-        y: imageHeight * 0.6,
-        width: imageWidth * 0.25,
-        height: imageHeight * 0.1
+        x: imageWidth * 0.7, // Right side signature area
+        y: imageHeight * 0.75,
+        width: imageWidth * 0.2,
+        height: imageHeight * 0.08
       };
       break;
       
     default:
-      // Fallback to random positioning with smaller variation
+      // More accurate fallback positioning
       bounds = {
-        x: imageWidth * (0.2 + Math.random() * 0.5),
-        y: imageHeight * (0.3 + Math.random() * 0.4),
-        width: imageWidth * (0.15 + Math.random() * 0.25),
-        height: imageHeight * (0.04 + Math.random() * 0.06)
+        x: imageWidth * 0.44,
+        y: imageHeight * 0.6,
+        width: imageWidth * 0.25,
+        height: imageHeight * 0.04
       };
   }
   
-  // Add slight random variation to make it more realistic
-  const variation = 0.05;
-  bounds.x += (Math.random() - 0.5) * variation * imageWidth;
-  bounds.y += (Math.random() - 0.5) * variation * imageHeight;
+  // Add slight random variation (±2% of image dimensions)
+  const variationX = 0.02;
+  const variationY = 0.01;
+  bounds.x += (Math.random() - 0.5) * variationX * imageWidth;
+  bounds.y += (Math.random() - 0.5) * variationY * imageHeight;
   
   return {
     x: Math.round(Math.max(0, bounds.x)),

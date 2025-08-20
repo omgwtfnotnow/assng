@@ -27,23 +27,18 @@ const PIIDetector = () => {
 
       // Call actual backend API
       const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
-      console.log('Calling backend API:', `${BACKEND_URL}/api/pii/detect`);
       
       const response = await fetch(`${BACKEND_URL}/api/pii/detect`, {
         method: 'POST',
         body: formData,
       });
-
-      console.log('API Response status:', response.status);
       
       if (!response.ok) {
         const errorText = await response.text();
-        console.error('API Error:', errorText);
         throw new Error(`API call failed: ${response.status} - ${errorText}`);
       }
 
       const apiResults = await response.json();
-      console.log('API Results:', apiResults);
       
       // Transform API response to match frontend expectations
       const transformedResults = {

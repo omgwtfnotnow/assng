@@ -17,7 +17,18 @@ const ImageViewer = ({
   const [imageDimensions, setImageDimensions] = useState({ width: 0, height: 0 });
   const [canvasReady, setCanvasReady] = useState(false);
 
+  // Use backend masked image URL if available, otherwise fall back to canvas masking
+  const displayImageUrl = showMasked && detectionResults?.maskedImageUrl 
+    ? `${process.env.REACT_APP_BACKEND_URL}${detectionResults.maskedImageUrl}`
+    : imageUrl;
+
   useEffect(() => {
+    if (showMasked && detectionResults?.maskedImageUrl) {
+      // Use backend-generated masked image
+      return;
+    }
+    
+    // Fallback to canvas-based masking for local display
     const img = new Image();
     img.onload = () => {
       setImageDimensions({ width: img.width, height: img.height });
@@ -28,7 +39,7 @@ const ImageViewer = ({
   }, [imageUrl]);
 
   useEffect(() => {
-    if (canvasReady && detectionResults) {
+    if (canvasReady && detectionResults && !detectionResults.maskedImageUrl) {
       drawImageWithMasks();
     }
   }, [showMasked, detectionResults, canvasReady]);

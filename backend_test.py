@@ -47,10 +47,10 @@ class PIIDetectionTester:
     
     def create_large_test_image(self):
         """Create a large test image (>10MB) for size limit testing"""
-        # Create a very large image
-        image = Image.new('RGB', (4000, 4000), color='white')
+        # Create a very large image that will definitely be >10MB
+        image = Image.new('RGB', (6000, 6000), color='white')
         img_byte_arr = io.BytesIO()
-        image.save(img_byte_arr, format='PNG', optimize=False)
+        image.save(img_byte_arr, format='PNG', optimize=False, compress_level=0)
         img_byte_arr.seek(0)
         return img_byte_arr.getvalue()
     

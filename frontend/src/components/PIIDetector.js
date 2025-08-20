@@ -124,6 +124,33 @@ const PIIDetector = () => {
             </CardContent>
           </Card>
 
+          {/* Results Summary - Always show for debugging */}
+          <Card className="mt-6">
+            <CardHeader>
+              <CardTitle className="text-lg">Debug Info</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div>
+                <span className="text-sm text-gray-600">Upload Status: </span>
+                <span className="font-medium">
+                  {uploadedImage ? 'Image uploaded' : 'No image'}
+                </span>
+              </div>
+              <div>
+                <span className="text-sm text-gray-600">Processing: </span>
+                <span className="font-medium">
+                  {isProcessing ? 'Yes' : 'No'}
+                </span>
+              </div>
+              <div>
+                <span className="text-sm text-gray-600">Results: </span>
+                <span className="font-medium">
+                  {detectionResults ? 'Available' : 'None'}
+                </span>
+              </div>
+            </CardContent>
+          </Card>
+
           {/* Results Summary */}
           {detectionResults && (
             <Card className="mt-6">

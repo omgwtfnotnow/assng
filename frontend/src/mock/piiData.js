@@ -11,23 +11,103 @@ const PII_TYPES = [
   'Photo'
 ];
 
-const generateRandomBounds = (imageWidth = 800, imageHeight = 600) => {
-  // Generate realistic bounding boxes for different PII types
-  const minWidth = 80;
-  const maxWidth = 300;
-  const minHeight = 20;
-  const maxHeight = 40;
+const generateRealisticBounds = (type, imageWidth = 800, imageHeight = 600) => {
+  // Generate realistic bounding boxes based on typical ID document layouts
+  let bounds;
   
-  const width = Math.random() * (maxWidth - minWidth) + minWidth;
-  const height = Math.random() * (maxHeight - minHeight) + minHeight;
-  const x = Math.random() * (imageWidth - width);
-  const y = Math.random() * (imageHeight - height);
+  switch (type) {
+    case 'Full Name':
+      bounds = {
+        x: imageWidth * 0.25, // Typically in upper-middle area
+        y: imageHeight * 0.35,
+        width: imageWidth * 0.35,
+        height: imageHeight * 0.06
+      };
+      break;
+      
+    case 'Date of Birth':
+      bounds = {
+        x: imageWidth * 0.25,
+        y: imageHeight * 0.45,
+        width: imageWidth * 0.25,
+        height: imageHeight * 0.05
+      };
+      break;
+      
+    case 'ID Number':
+      bounds = {
+        x: imageWidth * 0.05, // Bottom area for ID numbers
+        y: imageHeight * 0.75,
+        width: imageWidth * 0.6,
+        height: imageHeight * 0.08
+      };
+      break;
+      
+    case 'Address':
+      bounds = {
+        x: imageWidth * 0.25,
+        y: imageHeight * 0.55,
+        width: imageWidth * 0.4,
+        height: imageHeight * 0.12
+      };
+      break;
+      
+    case 'Phone Number':
+      bounds = {
+        x: imageWidth * 0.25,
+        y: imageHeight * 0.5,
+        width: imageWidth * 0.3,
+        height: imageHeight * 0.04
+      };
+      break;
+      
+    case 'Email Address':
+      bounds = {
+        x: imageWidth * 0.25,
+        y: imageHeight * 0.52,
+        width: imageWidth * 0.4,
+        height: imageHeight * 0.04
+      };
+      break;
+      
+    case 'Photo':
+      bounds = {
+        x: imageWidth * 0.08, // Left side for photo
+        y: imageHeight * 0.25,
+        width: imageWidth * 0.15,
+        height: imageHeight * 0.25
+      };
+      break;
+      
+    case 'Signature':
+      bounds = {
+        x: imageWidth * 0.65, // Right side for signature
+        y: imageHeight * 0.6,
+        width: imageWidth * 0.25,
+        height: imageHeight * 0.1
+      };
+      break;
+      
+    default:
+      // Fallback to random positioning with smaller variation
+      bounds = {
+        x: imageWidth * (0.2 + Math.random() * 0.5),
+        y: imageHeight * (0.3 + Math.random() * 0.4),
+        width: imageWidth * (0.15 + Math.random() * 0.25),
+        height: imageHeight * (0.04 + Math.random() * 0.06)
+      };
+  }
+  
+  // Add slight random variation to make it more realistic
+  const variation = 0.05;
+  bounds.x += (Math.random() - 0.5) * variation * imageWidth;
+  bounds.y += (Math.random() - 0.5) * variation * imageHeight;
   
   return {
-    x: Math.round(x),
-    y: Math.round(y),
-    width: Math.round(width),
-    height: Math.round(height)
+    x: Math.round(Math.max(0, bounds.x)),
+    y: Math.round(Math.max(0, bounds.y)),
+    width: Math.round(bounds.width),
+    height: Math.round(bounds.height)
   };
 };
 

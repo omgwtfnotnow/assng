@@ -48,19 +48,31 @@ class PIIDetectionService:
     
     def _generate_mock_bounds(self, pii_type: str, text_length: int) -> BoundingBox:
         """Generate realistic bounding boxes for different PII types in ID documents"""
-        # These coordinates are scaled for an 800x600 image
+        # These coordinates are scaled for an 800x600 image and match typical Aadhaar card layouts
         base_coords = {
-            'Full Name': (200, 210, 280, 36),
-            'Date of Birth': (200, 270, 200, 30),
-            'Aadhaar Number': (40, 450, 480, 48),
-            'Phone Number': (200, 300, 240, 24),
-            'Email Address': (200, 312, 320, 24),
-            'Address': (200, 330, 320, 72),
-            'PAN Number': (200, 360, 200, 24)
+            'Full Name': (350, 332, 200, 25),  # Name area in Aadhaar cards
+            'Date of Birth': (440, 375, 150, 20),  # DOB area 
+            'Aadhaar Number': (350, 680, 400, 35),  # Bottom Aadhaar number area
+            'Phone Number': (350, 400, 180, 18),  # Phone if present
+            'Email Address': (350, 420, 250, 18),  # Email if present  
+            'Address': (350, 440, 300, 60),  # Address area
+            'PAN Number': (350, 360, 120, 20),  # PAN area
+            'Photo': (220, 330, 120, 160)  # Photo area on left side
         }
         
-        coords = base_coords.get(pii_type, (100, 100, 200, 30))
-        return BoundingBox(x=coords[0], y=coords[1], width=coords[2], height=coords[3])
+        coords = base_coords.get(pii_type, (350, 300, 150, 25))
+        
+        # Add slight random variation for realism (±10 pixels)
+        import random
+        x_offset = random.randint(-10, 10)
+        y_offset = random.randint(-5, 5)
+        
+        return BoundingBox(
+            x=max(0, coords[0] + x_offset), 
+            y=max(0, coords[1] + y_offset), 
+            width=coords[2], 
+            height=coords[3]
+        )
     
     def extract_text_from_image(self, image: Image.Image) -> str:
         """

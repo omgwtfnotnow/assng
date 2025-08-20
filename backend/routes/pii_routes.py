@@ -83,10 +83,10 @@ async def get_masked_image(detection_id: str):
     """
     Download the masked image for a given detection ID.
     """
+    if detection_id not in masked_images:
+        raise HTTPException(status_code=404, detail="Masked image not found")
+    
     try:
-        if detection_id not in masked_images:
-            raise HTTPException(status_code=404, detail="Masked image not found")
-        
         masked_image = masked_images[detection_id]
         
         # Convert PIL image to bytes

@@ -193,16 +193,30 @@ const ImageViewer = ({
               </div>
             ) : (
               <>
-                <img 
-                  ref={imageRef}
-                  src={imageUrl} 
-                  alt="Original" 
-                  className="hidden"
-                />
-                <canvas 
-                  ref={canvasRef}
-                  className="w-full h-auto max-h-[500px] object-contain"
-                />
+                {/* Use backend masked image or original image */}
+                {showMasked && detectionResults?.maskedImageUrl ? (
+                  <img 
+                    src={displayImageUrl}
+                    alt="Masked" 
+                    className="w-full h-auto max-h-[500px] object-contain"
+                  />
+                ) : (
+                  <>
+                    <img 
+                      ref={imageRef}
+                      src={imageUrl} 
+                      alt="Original" 
+                      className={showMasked && detectionResults && !detectionResults.maskedImageUrl ? "hidden" : "w-full h-auto max-h-[500px] object-contain"}
+                    />
+                    {/* Fallback canvas for local masking */}
+                    {showMasked && detectionResults && !detectionResults.maskedImageUrl && (
+                      <canvas 
+                        ref={canvasRef}
+                        className="w-full h-auto max-h-[500px] object-contain"
+                      />
+                    )}
+                  </>
+                )}
                 
                 {detectionResults && showMasked && (
                   <div className="absolute top-4 left-4">

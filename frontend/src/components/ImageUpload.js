@@ -75,7 +75,6 @@ const ImageUpload = ({ onImageUpload, onRemoveImage, isProcessing, hasImage }) =
   }, [handleFiles]);
 
   const handleFileSelect = (e) => {
-    console.log('handleFileSelect called:', e.target.files);
     if (e.target.files && e.target.files[0]) {
       handleFiles(e.target.files);
     }

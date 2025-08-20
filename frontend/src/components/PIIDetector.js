@@ -75,6 +75,13 @@ const PIIDetector = () => {
     }
   };
 
+  const handleRemoveImage = () => {
+    setUploadedImage(null);
+    setDetectionResults(null);
+    setIsProcessing(false);
+    setShowMasked(true);
+  };
+
   // Test function to directly call API
   const testAPI = async () => {
     console.log('Testing API directly...');

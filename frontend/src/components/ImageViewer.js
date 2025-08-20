@@ -239,7 +239,7 @@ const ImageViewer = ({
               <div className="flex flex-wrap gap-2">
                 {detectionResults.detectedPII.map((pii, index) => (
                   <span key={index} className="text-red-700 bg-red-100 px-2 py-1 rounded text-xs">
-                    {pii.type} ({Math.round(pii.confidence)}%)
+                    {pii.type} ({Math.round(pii.confidence * 100)}%)
                   </span>
                 ))}
               </div>

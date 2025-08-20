@@ -6,7 +6,6 @@ import { Separator } from "./ui/separator";
 import { Shield, Eye, EyeOff, FileImage, AlertTriangle } from "lucide-react";
 import ImageUpload from "./ImageUpload";
 import ImageViewer from "./ImageViewer";
-import { mockPIIDetection } from "../mock/piiData";
 import { useToast } from "../hooks/use-toast";
 
 const PIIDetector = () => {

@@ -1,0 +1,160 @@
+import React, { useState } from "react";
+import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
+import { Badge } from "./ui/badge";
+import { Alert, AlertDescription } from "./ui/alert";
+import { Separator } from "./ui/separator";
+import { Shield, Eye, EyeOff, FileImage, AlertTriangle } from "lucide-react";
+import ImageUpload from "./ImageUpload";
+import ImageViewer from "./ImageViewer";
+import { mockPIIDetection } from "../mock/piiData";
+import { useToast } from "../hooks/use-toast";
+
+const PIIDetector = () => {
+  const [uploadedImage, setUploadedImage] = useState(null);
+  const [detectionResults, setDetectionResults] = useState(null);
+  const [isProcessing, setIsProcessing] = useState(false);
+  const [showMasked, setShowMasked] = useState(true);
+  const { toast } = useToast();
+
+  const handleImageUpload = async (imageFile, imageUrl) => {
+    setUploadedImage({ file: imageFile, url: imageUrl });
+    setIsProcessing(true);
+    setDetectionResults(null);
+
+    // Simulate processing time
+    setTimeout(() => {
+      const mockResults = mockPIIDetection(imageFile.name);
+      setDetectionResults(mockResults);
+      setIsProcessing(false);
+      
+      toast({
+        title: "PII Detection Complete",
+        description: `Found ${mockResults.detectedPII.length} potential PII items`,
+      });
+    }, 2000);
+  };
+
+  const handleRemoveImage = () => {
+    setUploadedImage(null);
+    setDetectionResults(null);
+    setIsProcessing(false);
+    setShowMasked(true);
+  };
+
+  const toggleMaskedView = () => {
+    setShowMasked(!showMasked);
+  };
+
+  return (
+    <div className="container mx-auto px-4 py-8 max-w-7xl">
+      {/* Header */}
+      <div className="text-center mb-8">
+        <div className="flex items-center justify-center gap-3 mb-4">
+          <div className="p-3 bg-indigo-100 rounded-full">
+            <Shield className="h-8 w-8 text-indigo-600" />
+          </div>
+          <h1 className="text-4xl font-bold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">
+            PII Shield
+          </h1>
+        </div>
+        <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+          Automatically detect and mask Personally Identifiable Information in images. 
+          Upload any document or ID card to protect sensitive data.
+        </p>
+      </div>
+
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        {/* Upload Section */}
+        <div className="lg:col-span-1">
+          <Card className="h-fit">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <FileImage className="h-5 w-5" />
+                Upload Image
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <ImageUpload 
+                onImageUpload={handleImageUpload}
+                onRemoveImage={handleRemoveImage}
+                isProcessing={isProcessing}
+                hasImage={!!uploadedImage}
+              />
+            </CardContent>
+          </Card>
+
+          {/* Results Summary */}
+          {detectionResults && (
+            <Card className="mt-6">
+              <CardHeader>
+                <CardTitle className="text-lg">Detection Results</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div className="flex items-center justify-between">
+                  <span className="text-sm text-gray-600">Confidence Score</span>
+                  <Badge variant="secondary" className="bg-green-100 text-green-800">
+                    {detectionResults.confidence}%
+                  </Badge>
+                </div>
+                <Separator />
+                <div>
+                  <h4 className="font-medium mb-3 flex items-center gap-2">
+                    <AlertTriangle className="h-4 w-4 text-amber-500" />
+                    Detected PII Types
+                  </h4>
+                  <div className="flex flex-wrap gap-2">
+                    {detectionResults.detectedPII.map((pii, index) => (
+                      <Badge 
+                        key={index} 
+                        variant="outline" 
+                        className="text-xs border-red-200 text-red-700 bg-red-50"
+                      >
+                        {pii.type}
+                      </Badge>
+                    ))}
+                  </div>
+                </div>
+                <Separator />
+                <div className="text-sm text-gray-500">
+                  Processing Time: {detectionResults.processingTime}ms
+                </div>
+              </CardContent>
+            </Card>
+          )}
+        </div>
+
+        {/* Image Display Section */}
+        <div className="lg:col-span-2">
+          {uploadedImage ? (
+            <ImageViewer 
+              imageUrl={uploadedImage.url}
+              detectionResults={detectionResults}
+              isProcessing={isProcessing}
+              showMasked={showMasked}
+              onToggleMasked={toggleMaskedView}
+            />
+          ) : (
+            <Card className="h-96 flex items-center justify-center border-2 border-dashed border-gray-300">
+              <div className="text-center text-gray-500">
+                <FileImage className="h-12 w-12 mx-auto mb-4 opacity-50" />
+                <p className="text-lg mb-2">No image uploaded</p>
+                <p className="text-sm">Upload an image to start PII detection</p>
+              </div>
+            </Card>
+          )}
+        </div>
+      </div>
+
+      {/* Security Notice */}
+      <Alert className="mt-8 border-blue-200 bg-blue-50">
+        <Shield className="h-4 w-4 text-blue-600" />
+        <AlertDescription className="text-blue-800">
+          <strong>Privacy Protected:</strong> All image processing is done locally. 
+          No images or data are stored or transmitted to external servers.
+        </AlertDescription>
+      </Alert>
+    </div>
+  );
+};
+
+export default PIIDetector;

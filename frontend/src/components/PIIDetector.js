@@ -50,7 +50,6 @@ const PIIDetector = () => {
         detectionId: apiResults.detection_id
       };
 
-      console.log('Transformed Results:', transformedResults);
       setDetectionResults(transformedResults);
       setIsProcessing(false);
       
